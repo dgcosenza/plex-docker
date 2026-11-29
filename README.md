@@ -50,9 +50,9 @@ A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** f
 | Proprietary Binaries in Published Image | `None (0)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 45.6 MB, arm64: 147.3 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/plex@sha256:8087ac2ba8657b1d311e36feb4642c6b4bc5c8a0eb12335e44b3cdc36a08ad81` |
-| GHCR mirror | `ghcr.io/dgcosenza/plex@sha256:8087ac2ba8657b1d311e36feb4642c6b4bc5c8a0eb12335e44b3cdc36a08ad81` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/plex@sha256:c8603338cd01d93957b725e00ab8291ce00d0f718f6e65e117bbeeca95d8b7df` |
+| GHCR mirror | `ghcr.io/dgcosenza/plex@sha256:c8603338cd01d93957b725e00ab8291ce00d0f718f6e65e117bbeeca95d8b7df` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (23 upstream-unfixed) |
 
