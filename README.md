@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/plex-docker?logo=github)](https://github.com/dgcosenza/plex-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/plex?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/plex)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/plex/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/plex)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/plex-docker/pkgs/container/plex)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/plex-docker/pkgs/container/plex)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/plex-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-Proprietary--ToS-orange?logo=opensourceinitiative&logoColor=white)](https://www.plex.tv/about/privacy-legal/plex-terms-of-service/)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/plex-docker?logo=github)](https://github.com/dgcosenza/plex-docker/issues)
@@ -33,6 +33,7 @@ A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** f
 
 - **Docker Hub:** [`dgcosenza/plex`](https://hub.docker.com/r/dgcosenza/plex)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/plex`](https://github.com/dgcosenza/plex-docker/pkgs/container/plex) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/plex`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/plex-docker`](https://github.com/dgcosenza/plex-docker)
 - **Upstream Application:** [Plex Media Server](https://www.plex.tv/) (`Proprietary` — fetched directly by end users at runtime, **not** bundled)
 
@@ -53,6 +54,7 @@ A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** f
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
 | GHCR mirror | `ghcr.io/dgcosenza/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
