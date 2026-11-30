@@ -50,11 +50,11 @@ A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** f
 | Proprietary Binaries in Published Image | `None (0)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 45.6 MB, arm64: 147.3 MB` |
-| Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/plex@sha256:c8603338cd01d93957b725e00ab8291ce00d0f718f6e65e117bbeeca95d8b7df` |
-| GHCR mirror | `ghcr.io/dgcosenza/plex@sha256:c8603338cd01d93957b725e00ab8291ce00d0f718f6e65e117bbeeca95d8b7df` |
+| Last verified build (UTC) | `2026-11-30` |
+| Published multi-arch digest | `dgcosenza/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
+| GHCR mirror | `ghcr.io/dgcosenza/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (23 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
 **Recent upstream changes:**
 - **Latest tested public PMS release:** `1.43.5.11079-b3b13e506` -> `1.43.5.11079-b3b13e506`
