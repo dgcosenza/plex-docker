@@ -51,10 +51,10 @@ A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** f
 | Proprietary Binaries in Published Image | `None (0)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 45.6 MB, arm64: 147.3 MB` |
-| Last verified build (UTC) | `2026-11-30` |
-| Published multi-arch digest | `dgcosenza/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
-| GHCR mirror | `ghcr.io/dgcosenza/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/plex@sha256:6635ee491ff4548b83b3313675e3731cfde76d0a043a61e50ab28506d598a8af` |
+| Last verified build (UTC) | `2026-12-01` |
+| Published multi-arch digest | `dgcosenza/plex@sha256:d3a90c16a35cec69c11b1bc7f24583fb8217e124bae0eae068ead0111b00381e` |
+| GHCR mirror | `ghcr.io/dgcosenza/plex@sha256:d3a90c16a35cec69c11b1bc7f24583fb8217e124bae0eae068ead0111b00381e` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/plex@sha256:d3a90c16a35cec69c11b1bc7f24583fb8217e124bae0eae068ead0111b00381e` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (22 upstream-unfixed) |
 
