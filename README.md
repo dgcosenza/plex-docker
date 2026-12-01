@@ -33,7 +33,7 @@ A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** f
 
 - **Docker Hub:** [`dgcosenza/plex`](https://hub.docker.com/r/dgcosenza/plex)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/plex`](https://github.com/dgcosenza/plex-docker/pkgs/container/plex) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/plex`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/plex`](https://gitlab.com/dgcosenza/containers/container_registry/13089915) (identical signed digest)
 - **Source Repository:** [`dgcosenza/plex-docker`](https://github.com/dgcosenza/plex-docker)
 - **Upstream Application:** [Plex Media Server](https://www.plex.tv/) (`Proprietary` — fetched directly by end users at runtime, **not** bundled)
 
@@ -68,7 +68,7 @@ A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** f
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/plex`) and **GHCR** (`ghcr.io/dgcosenza/plex`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/plex-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/plex`), **GHCR** (`ghcr.io/dgcosenza/plex`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/plex`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/plex-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -83,6 +83,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/ple
 image: dgcosenza/plex:latest@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/plex:latest@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/plex:latest@sha256:<digest>
 ```
 
 ---
@@ -208,7 +210,7 @@ Probes `http://127.0.0.1:32400/identity` via `curl -q` (ignoring any user `~/.cu
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -223,6 +225,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/plex-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/plex:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/plex-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/plex:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -269,7 +277,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/plex:local .
 1. **Preflight & upstream check:** Runs public-content checks, **Hadolint**, and **Gitleaks**; queries `https://plex.tv/api/downloads/5.json` for the latest public Debian PMS metadata and resolves the latest `debian:trixie-slim` digest, emitting `upstream-changes.md`.
 2. **Multi-arch no-cache rebuild:** Rebuilds the minimal `debian:trixie-slim` wrapper natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule and `apt-get upgrade`.
 3. **Smoke, Dive & vulnerability gates:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/plex-docker/blob/main/tests/smoke.sh) natively on both architectures (verifying zero baked binaries, live SHA-1 verified `.deb` install, UID `1000` startup, `/identity` HTTP 200 XML, and negative healthcheck), enforces the **Dive** efficiency gate (`>= 95%`), generates **Syft** SPDX + CycloneDX SBOMs per arch, and gates publication on **0 fixable findings of any severity** in both **Trivy** and **Grype** (scanning the SPDX SBOM).
-4. **Dual-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/plex`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/plex`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
+4. **Multi-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/plex`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/plex`) and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/plex`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
 5. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` (`[skip ci]`, validated by `public-check.sh`), then syncs the Docker Hub overview and short description.
 6. **Failure alerting:** Opens or updates a single GitHub issue labeled `ci-failure` on any `main` or scheduled failure, and auto-closes it on the next green run.
 
