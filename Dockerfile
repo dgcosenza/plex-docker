@@ -10,7 +10,7 @@ ARG IMAGE_CREATED=1970-01-01T00:00:00Z
 ARG IMAGE_REVISION=dev
 ARG IMAGE_SOURCE=https://github.com/dgcosenza/plex-docker
 
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -19,21 +19,6 @@ ARG IMAGE_CREATED
 ARG IMAGE_REVISION
 ARG IMAGE_SOURCE
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="Plex Media Server Runtime Wrapper on Debian 13 (trixie)" \
-      org.opencontainers.image.description="Hardened Debian 13 (trixie-slim) runtime-installer wrapper for Plex Media Server. Contains no proprietary Plex binaries; downloads and verifies the official package from plex.tv on startup. Maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.version="${PLEX_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${IMAGE_CREATED}" \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/plex" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.base.name="debian:trixie-slim" \
-      io.github.dgcosenza.plex.mode="runtime-download-wrapper" \
-      io.github.dgcosenza.plex.tested_version="${PLEX_VERSION}"
 
 RUN set -eux; \
     apt-get update; \
@@ -59,6 +44,19 @@ RUN set -eux; \
 COPY --chmod=0755 scripts/init.sh /init
 COPY --chmod=0755 scripts/healthcheck.sh /healthcheck.sh
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG PLEX_VERSION
+ARG IMAGE_CREATED
+ARG IMAGE_REVISION
+ARG IMAGE_SOURCE
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TERM="xterm" \
     LANG="C.UTF-8" \
     LC_ALL="C.UTF-8" \
@@ -83,3 +81,18 @@ CMD []
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=180s --retries=5 \
     CMD ["/healthcheck.sh"]
+
+LABEL org.opencontainers.image.title="Plex Media Server Runtime Wrapper on Debian 13 (trixie)" \
+      org.opencontainers.image.description="Hardened Debian 13 (trixie-slim) runtime-installer wrapper for Plex Media Server. Contains no proprietary Plex binaries; downloads and verifies the official package from plex.tv on startup. Maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.version="${PLEX_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${IMAGE_CREATED}" \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/plex" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.base.name="debian:trixie-slim" \
+      io.github.dgcosenza.plex.mode="runtime-download-wrapper" \
+      io.github.dgcosenza.plex.tested_version="${PLEX_VERSION}"
