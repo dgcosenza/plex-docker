@@ -60,7 +60,7 @@ done
 
 echo "Verifying /identity XML endpoint..."
 ID_XML="$(docker exec "${CONTAINER_NAME}" curl -q -fsS http://127.0.0.1:32400/identity)"
-printf '%s\n' "${ID_XML}" | grep -q "MediaContainer"
+grep -q "MediaContainer" <<< "${ID_XML}"
 echo "OK: /identity XML responded cleanly"
 
 echo "Verifying Plex Media Server runs as non-root UID 1000..."

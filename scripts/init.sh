@@ -35,7 +35,7 @@ fi
 resolve_and_install_pms() {
     local manifest_url="https://plex.tv/api/downloads/5.json"
     local installed_ver=""
-    if dpkg-query -W -f='${Status}' plexmediaserver 2>/dev/null | grep -q "install ok installed"; then
+    if dpkg-query -W -f='${Status}' plexmediaserver 2>/dev/null | grep "install ok installed" >/dev/null; then
         installed_ver="$(dpkg-query -W -f='${Version}' plexmediaserver || true)"
     fi
 
