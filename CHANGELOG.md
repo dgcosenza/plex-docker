@@ -20,8 +20,7 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
   - **Upstream version changed:** `no`
   - Latest official public Plex Media Server Debian x86_64 release: `1.43.6.11212-fa660d0cd` (SHA-1 `891a336b5c1c5ab6f44e1126667472c1404491d2`). Note: binary is downloaded and verif...
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (21 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/plex@sha256:c4c6f874073cbb893b07965b95da233cdcd36924e7a2513ab500ea98f5e7efe6` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/plex@sha256:4cbee15b04933b65af3e601fa6668b237fbee279f331f0fea1681a6d8bc68cf5` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [1.43.6.11212] — 2026-12-14
