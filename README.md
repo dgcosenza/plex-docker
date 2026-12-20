@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-Proprietary--ToS-orange?logo=opensourceinitiative&logoColor=white)](https://www.plex.tv/about/privacy-legal/plex-terms-of-service/)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/plex-docker?logo=github)](https://github.com/dgcosenza/plex-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** for **Plex Media Server** with `tini` PID 1, SHA-1 verified startup package retrieval directly from `plex.tv`, non-root daemon execution (`plex`, UID/GID `1000:1000`), and drop-in compatibility with `plexinc/pms-docker`, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -77,6 +78,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/ple
 | `sha-<short>` | **Immutable** | Packaging repository Git commit tag. |
 | `<pms-version>` (e.g. `1.43.5.11079`) | Moving | Latest verified wrapper build tested against that public PMS release. |
 | `latest` | Moving | Latest verified daily Debian 13 runtime wrapper build. |
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
