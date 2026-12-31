@@ -10,6 +10,20 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [1.43.6.11212] — 2026-12-31
+
+### Automated Daily Build
+- Verified components: Wrapper Base OS `Debian 13.8 (trixie-slim)`, Smoke-Tested PMS Release (runtime-fetched) `1.43.6.11212-fa660d0cd`, Proprietary Binaries in Published Image `None (0)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **Latest tested public PMS release:** `1.43.6.11212-fa660d0cd` -> `1.43.6.11212-fa660d0cd`
+  - **Upstream version changed:** `no`
+  - Latest official public Plex Media Server Debian x86_64 release: `1.43.6.11212-fa660d0cd` (SHA-1 `891a336b5c1c5ab6f44e1126667472c1404491d2`). Note: binary is downloaded and verif...
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (29 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/plex@sha256:e32278a8c189ac467eae18b14c8274498fe129c879b3b43323e2e4d1b7357215` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [1.43.6.11212] — 2026-12-30
 
 ### Automated Daily Build
