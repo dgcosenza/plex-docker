@@ -31,13 +31,15 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Media & Smart Home):** License-compliant runtime wrapper that downloads and runs Plex Media Server on startup to organize and stream your personal media library with zero redistributed proprietary binaries.
+
 A hardened, multi-arch **Debian 13 (`trixie-slim`) runtime-installer wrapper** for **Plex Media Server** with `tini` PID 1, SHA-1 verified startup package retrieval directly from `plex.tv`, non-root daemon execution (`plex`, UID/GID `1000:1000`), and drop-in compatibility with `plexinc/pms-docker`, maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/plex`](https://hub.docker.com/r/dgcosenza/plex)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/plex`](https://github.com/dgcosenza/plex-docker/pkgs/container/plex) (identical signed multi-arch digest)
 - **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/plex`](https://gitlab.com/dgcosenza/containers/container_registry/13089915) (identical signed digest)
 - **Source Repository:** [`dgcosenza/plex-docker`](https://github.com/dgcosenza/plex-docker)
-- **Upstream Application:** [Plex Media Server](https://www.plex.tv/) (`Proprietary` — fetched directly by end users at runtime, **not** bundled)
+- **Upstream Application:** [Plex Media Server](https://www.plex.tv/) (`Proprietary` - fetched directly by end users at runtime, **not** bundled)
 
 > **Licensing & Redistribution Notice:** Plex Media Server is proprietary software governed by the [Plex Terms of Service](https://www.plex.tv/about/privacy-legal/plex-terms-of-service/), which prohibits third-party redistribution of Plex binaries. **This image contains zero proprietary Plex binaries.** At container startup, `/init` fetches the official Debian package directly from `downloads.plex.tv`, verifies its SHA-1 checksum against the official `plex.tv` manifest, caches it in `/config/.pms-deb-cache`, installs it locally in the running container, and launches Plex Media Server as the non-root `plex` user.
 
@@ -79,7 +81,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/ple
 | `<pms-version>` (e.g. `1.43.5.11079`) | Moving | Latest verified wrapper build tested against that public PMS release. |
 | `latest` | Moving | Latest verified daily Debian 13 runtime wrapper build. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
@@ -173,9 +175,9 @@ services:
 | `VERSION` | `public` (latest public release), `plexpass` / `beta` (requires `PLEX_TOKEN`), or `docker` (skip download if already installed) | `public` |
 | `PLEX_UID` / `PLEX_GID` | UID/GID used to run Plex Media Server and own `/config` | `1000` / `1000` |
 | `CHANGE_CONFIG_DIR_OWNERSHIP` | Set to `false` to skip `chown` on `/config` and `/transcode` | `true` |
-| `PLEX_TOKEN` | Optional Plex Pass token for `plexpass` channel lookups | — |
-| `ADVERTISE_IP` | Custom server connection URLs written to `Preferences.xml` | — |
-| `ALLOWED_NETWORKS` | Networks allowed without auth in `Preferences.xml` | — |
+| `PLEX_TOKEN` | Optional Plex Pass token for `plexpass` channel lookups | - |
+| `ADVERTISE_IP` | Custom server connection URLs written to `Preferences.xml` | - |
+| `ALLOWED_NETWORKS` | Networks allowed without auth in `Preferences.xml` | - |
 | `TZ` | Container timezone | `UTC` |
 
 ### Volumes, Ports, and Privileges
@@ -300,8 +302,8 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/plex:local .
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, runtime wrapper scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/plex-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Runtime-fetched upstream software — Plex Media Server (`upstream: Proprietary-ToS`):** Proprietary software governed by the [Plex Terms of Service](https://www.plex.tv/about/privacy-legal/plex-terms-of-service/). **No Plex binaries are included or redistributed in this image**; end users fetch the official package directly from `plex.tv` at container startup.
+- **Container packaging, runtime wrapper scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/plex-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Runtime-fetched upstream software - Plex Media Server (`upstream: Proprietary-ToS`):** Proprietary software governed by the [Plex Terms of Service](https://www.plex.tv/about/privacy-legal/plex-terms-of-service/). **No Plex binaries are included or redistributed in this image**; end users fetch the official package directly from `plex.tv` at container startup.
 
 Full third-party notices for Debian 13 open-source packages are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/plex-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/plex-docker/blob/main/CHANGELOG.md).
 
